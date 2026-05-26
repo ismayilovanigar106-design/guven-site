@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Güvən Nəşriyyatı</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f3f5f7;
+}
+
+/* HEADER */
+
+header{
+    width:100%;
+    background:white;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+    padding:20px 50px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:32px;
+    font-weight:bold;
+    color:#0b7a43;
+}
+
+.menu{
+    display:flex;
+    gap:25px;
+}
+
+.menu a{
+    text-decoration:none;
+    color:#222;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.menu a:hover{
+    color:#0b7a43;
+}
+
+/* MAIN */
+
+.container{
+    max-width:900px;
+    margin:50px auto;
+    background:white;
+    padding:35px;
+    border-radius:15px;
+    box-shadow:0 0 15px rgba(0,0,0,0.08);
+}
+
+h1{
+    text-align:center;
+    margin-bottom:35px;
+    color:#222;
+}
+
+.form-group{
+    margin-bottom:20px;
+}
+
+label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:bold;
+}
+
+select,input{
+    width:100%;
+    padding:14px;
+    border-radius:10px;
+    border:1px solid #ccc;
+    font-size:16px;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:10px;
+    background:#0b7a43;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#095f33;
+}
+
+#error{
+    margin-top:20px;
+    color:red;
+    text-align:center;
+    font-weight:bold;
+}
+
+#result{
+    display:none;
+    margin-top:30px;
+}
+
+#result img{
+    width:100%;
+    border-radius:10px;
+    border:2px solid #ddd;
+}
+
+/* FOOTER */
+
+footer{
+    margin-top:50px;
+    text-align:center;
+    padding:25px;
+    color:#666;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        GÜVƏN NƏŞRİYYATI
+    </div>
+
+    <div class="menu">
+        <a href="#">Haqqımızda</a>
+        <a href="#">Elektron xidmətlər</a>
+        <a href="#">Nəşrlərimiz</a>
+    </div>
+
+</header>
+
+<div class="container">
+
+    <h1>İmtahan nəticələri</h1>
+
+    <div class="form-group">
+
+        <label>İmtahan növü</label>
+
+        <select id="examType">
+            <option value="">Seçin</option>
+            <option value="qebul">Qəbul imtahanı</option>
+        </select>
+
+    </div>
+
+    <div class="form-group">
+
+        <label>İmtahan</label>
+
+        <select id="examName">
+            <option value="">Seçin</option>
+            <option value="sinaq14">Sınaq 14</option>
+        </select>
+
+    </div>
+
+    <div class="form-group">
+
+        <label>İş nömrəsi</label>
+
+        <input type="text"
+               id="regCode"
+               placeholder="İş nömrəsini daxil edin">
+
+    </div>
+
+    <button onclick="checkResult()">
+        Yoxla
+    </button>
+
+    <div id="error"></div>
+
+    <div id="result">
+
+        <img src="adelya.jpeg" alt="Nəticə">
+
+    </div>
+
+</div>
+
+<footer>
+    © 2025 Güvən Nəşriyyatı
+</footer>
+
+<script>
+
+function checkResult(){
+
+    let examType =
+        document.getElementById("examType").value;
+
+    let examName =
+        document.getElementById("examName").value;
+
+    let regCode =
+        document.getElementById("regCode").value;
+
+    let result =
+        document.getElementById("result");
+
+    let error =
+        document.getElementById("error");
+
+    result.style.display = "none";
+    error.innerHTML = "";
+
+    if(
+        examType === "qebul" &&
+        examName === "sinaq14" &&
+        regCode === "9986211"
+    ){
+
+        result.style.display = "block";
+
+    }else{
+
+        error.innerHTML =
+            "Nəticə tapılmadı!";
+
+    }
+}
+
+</script>
+
+</body>
+</html>
